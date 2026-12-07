@@ -1,0 +1,13 @@
+<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in</title>
+<button onclick="login()">Sign in</button>
+<script>
+async function login() {
+	const id = prompt("Enter your 6-character alphanumeric computing ID:")
+	if (id === null) return
+	if (!/^[a-zA-Z0-9]{6}$/.test(id)) { alert("Enter exactly 6 letters or numbers."); return login() }
+	const response = await fetch("/login", { method: "POST", body: new URLSearchParams({ id }) })
+	if (response.ok) location.reload()
+	else alert("Could not sign in. Please try again.")
+}
+login()
+</script>
